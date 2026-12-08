@@ -50,6 +50,8 @@ export interface Snapshot {
 }
 
 export interface Problem {
+  /** The rule broken, as policy/mcp.md numbers it (MCP-1 to MCP-6). */
+  rule: string;
   /** The tool at fault, or none for the server as a whole. */
   tool?: string;
   message: string;
@@ -79,38 +81,38 @@ function schemaDescriptions(node: unknown, at: string, out: [string, string][] =
 }
 
 function checkTool(tool: Tool, problems: Problem[]): void {
-  const say = (message: string) => problems.push({ tool: tool.name, message });
-  if (!/^[A-Za-z0-9_.-]+$/.test(tool.name) || tool.name.length > MAX_NAME) say(`the name must be 1 to ${MAX_NAME} letters, digits, _, - or .`);
+  const say = (rule: string, message: string) => problems.push({ rule, tool: tool.name, message });
+  if (!/^[A-Za-z0-9_.-]+$/.test(tool.name) || tool.name.length > MAX_NAME) say("MCP-1", `the name must be 1 to ${MAX_NAME} letters, digits, _, - or .`);
 
   const title = tool.title ?? tool.annotations?.title;
-  if (typeof title !== "string" || !title.trim()) say("no title: set title or annotations.title");
+  if (typeof title !== "string" || !title.trim()) say("MCP-2", "no title: set title or annotations.title");
   for (const hint of HINTS) {
-    if (typeof tool.annotations?.[hint] !== "boolean") say(`annotations.${hint} is not set: say true or false`);
+    if (typeof tool.annotations?.[hint] !== "boolean") say("MCP-2", `annotations.${hint} is not set: say true or false`);
   }
-  if (tool.annotations?.readOnlyHint === true && tool.annotations?.destructiveHint === true) say("read-only and destructive at once");
+  if (tool.annotations?.readOnlyHint === true && tool.annotations?.destructiveHint === true) say("MCP-2", "read-only and destructive at once");
 
   const description = tool.description ?? "";
-  if (!description.trim()) say("no description");
+  if (!description.trim()) say("MCP-3", "no description");
   else {
-    if (description.length > CUT) say(`the description is ${description.length} characters; Claude Code drops everything past ${CUT}`);
-    if (!/^\s*Returns:/m.test(description)) say("no Returns: line, the only output documentation Claude Code shows the model");
-    if (/^\s*Args:/m.test(description)) say("an Args: block: describe each parameter in its inputSchema instead");
+    if (description.length > CUT) say("MCP-3", `the description is ${description.length} characters; Claude Code drops everything past ${CUT}`);
+    if (!/^\s*Returns:/m.test(description)) say("MCP-3", "no Returns: line, the only output documentation Claude Code shows the model");
+    if (/^\s*Args:/m.test(description)) say("MCP-3", "an Args: block: describe each parameter in its inputSchema instead");
   }
 
   const schema = tool.inputSchema;
   if (!schema || schema.type !== "object") {
-    say('inputSchema must be a JSON Schema of type "object"');
+    say("MCP-4", 'inputSchema must be a JSON Schema of type "object"');
     return;
   }
   const bytes = Buffer.byteLength(JSON.stringify(schema), "utf8");
-  if (bytes > MAX_INPUT_SCHEMA_BYTES) say(`inputSchema is ${bytes} B, over ${MAX_INPUT_SCHEMA_BYTES} B: Codex drops every property description past 5,000 B`);
+  if (bytes > MAX_INPUT_SCHEMA_BYTES) say("MCP-4", `inputSchema is ${bytes} B, over ${MAX_INPUT_SCHEMA_BYTES} B: Codex drops every property description past 5,000 B`);
   for (const [at, text] of schemaDescriptions(schema, "inputSchema")) {
-    if (text.length > MAX_PROPERTY_DESCRIPTION) say(`${at}: the description is ${text.length} characters, over ${MAX_PROPERTY_DESCRIPTION}`);
+    if (text.length > MAX_PROPERTY_DESCRIPTION) say("MCP-4", `${at}: the description is ${text.length} characters, over ${MAX_PROPERTY_DESCRIPTION}`);
   }
   const properties = (schema.properties ?? {}) as Record<string, { description?: unknown }>;
   for (const [name, property] of Object.entries(properties)) {
-    if (!/^[a-z][a-z0-9_]*$/.test(name)) say(`parameter ${name} is not snake_case`);
-    if (typeof property?.description !== "string" || !property.description.trim()) say(`parameter ${name} has no description`);
+    if (!/^[a-z][a-z0-9_]*$/.test(name)) say("MCP-4", `parameter ${name} is not snake_case`);
+    if (typeof property?.description !== "string" || !property.description.trim()) say("MCP-4", `parameter ${name} has no description`);
   }
 }
 
@@ -124,16 +126,16 @@ function checkListing(tools: Tool[], problems: Problem[]): void {
   const own = listed.filter((t) => !gateway.includes(t.name)).length;
 
   if (own > MAX_LISTED) {
-    problems.push({ message: `${own} tools listed: list at most ${MAX_LISTED} and serve the rest through the catalog (_tools_list, _tools_search, _tool_execute_<read|write|delete>, as scenario-mcp does), marked with _meta {"${LISTING}": "catalog"}` });
+    problems.push({ rule: "MCP-6", message: `${own} tools listed: list at most ${MAX_LISTED} and serve the rest through the catalog (_tools_list, _tools_search, _tool_execute_<read|write|delete>, as scenario-mcp does), marked with _meta {"${LISTING}": "catalog"}` });
   }
   if (!hidden.length) return;
   const name = prefix ?? "<prefix>";
   for (const part of ["tools_list", "tools_search"]) {
-    if (!listed.some((t) => t.name === `${name}_${part}`)) problems.push({ message: `${hidden.length} tools are catalog-only, but ${name}_${part} is not listed` });
+    if (!listed.some((t) => t.name === `${name}_${part}`)) problems.push({ rule: "MCP-6", message: `${hidden.length} tools are catalog-only, but ${name}_${part} is not listed` });
   }
   for (const tool of hidden) {
     const lane = laneOf(tool);
-    if (!lanes.has(lane)) problems.push({ tool: tool.name, message: `catalog-only and ${lane === "read" ? "read-only" : lane === "delete" ? "destructive" : "writes"}, but ${name}_tool_execute_${lane} is not listed` });
+    if (!lanes.has(lane)) problems.push({ rule: "MCP-6", tool: tool.name, message: `catalog-only and ${lane === "read" ? "read-only" : lane === "delete" ? "destructive" : "writes"}, but ${name}_tool_execute_${lane} is not listed` });
   }
 }
 
@@ -141,11 +143,11 @@ function checkListing(tools: Tool[], problems: Problem[]): void {
 export function check(snapshot: Snapshot): Problem[] {
   const problems: Problem[] = [];
   if (typeof snapshot.instructions === "string" && snapshot.instructions.length > CUT) {
-    problems.push({ message: `the instructions are ${snapshot.instructions.length} characters; Claude Code drops everything past ${CUT}` });
+    problems.push({ rule: "MCP-5", message: `the instructions are ${snapshot.instructions.length} characters; Claude Code drops everything past ${CUT}` });
   }
   const seen = new Set<string>();
   for (const tool of snapshot.tools) {
-    if (seen.has(tool.name)) problems.push({ tool: tool.name, message: "listed twice" });
+    if (seen.has(tool.name)) problems.push({ rule: "MCP-1", tool: tool.name, message: "listed twice" });
     seen.add(tool.name);
     checkTool(tool, problems);
   }
@@ -181,7 +183,7 @@ export async function main(argv: string[]): Promise<number> {
   }
   const snapshot = read(file);
   const problems = check(snapshot);
-  for (const p of problems) process.stdout.write(`${p.tool ? `${p.tool}: ` : ""}${p.message}\n`);
+  for (const p of problems) process.stdout.write(`${p.rule} ${p.tool ? `${p.tool}: ` : ""}${p.message}\n`);
   const m = measure(snapshot);
   process.stdout.write(`${file}: ${m.tools} tool${m.tools === 1 ? "" : "s"}, ${m.listed} listed, tools/list ${m.bytes} B, longest description ${m.longest} characters; ${problems.length ? `${problems.length} problems` : "passes"}\n`);
   return problems.length ? 1 : 0;

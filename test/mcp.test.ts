@@ -112,7 +112,8 @@ test("the command prints the problems and the sizes, and fails on a problem", ()
   assert.match(ok.stdout, /server\.json: 10 tools, 7 listed, tools\/list \d+ B, longest description 212 characters; passes\n$/);
   const broken = run(path.join(FIXTURES, "broken.json"));
   assert.equal(broken.status, 1);
-  assert.match(broken.stdout, /^demo_generate: no title/m);
+  assert.match(broken.stdout, /^MCP-2 demo_generate: no title/m);
+  assert.ok(broken.stdout.split("\n").slice(0, -2).every((line) => /^MCP-[1-6] /.test(line)), "every problem names its rule");
   assert.match(broken.stdout, /broken\.json: 1 tool, 1 listed, .*; 8 problems\n$/);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "components-mcp-"));
   fs.writeFileSync(path.join(dir, "list.json"), JSON.stringify([{ name: "x" }]));

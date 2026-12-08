@@ -52,8 +52,11 @@ scenario-com-landing-page's `BrandFrame` and its helpers, copied.
   command), `fonts/` (OFL).
 - `action.yml`: release lookup, docs restored from the release's commit,
   handbook build, release package with its checksum and attestation.
-- `src/mcp/check.ts`: the MCP rules, with their limits taken from
-  scenario-mcp; `mcp-check/action.yml` runs them in a plug-in's CI.
+- `src/mcp/check.ts`: the MCP rules of `policy/mcp.md`, each problem naming
+  its rule, with their limits taken from scenario-mcp;
+  `mcp-check/action.yml` runs them in a plug-in's CI.
+- `policy/`: what every plug-in keeps, one file per topic, each rule with an
+  ID, its reason and its check. A rule and its check change together.
 - `tools/lint.ts`: repository checks (below).
 - `test/`: `node:test` suites against `test/fixtures/sample-plugin/`, a small
   plug-in whose docs cover what the real ones use; `browser.test.ts` drives

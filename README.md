@@ -224,21 +224,9 @@ it cannot go stale.
     snapshot: tests/mcp/tools.json
 ```
 
-Or `components mcp-check tests/mcp/tools.json`. It prints each problem and the
-sizes worth watching, and fails on any problem:
-
-| Rule | Why |
-| --- | --- |
-| Each description and the instructions at most 2,048 characters | Claude Code drops the rest |
-| A `Returns:` line in each description | Claude Code shows the model no output schema |
-| No `Args:` block; every parameter described in `inputSchema`, in snake_case | where hosts look for it |
-| `inputSchema` at most 4,500 B, each description in it at most 1,024 characters | Codex drops property descriptions past 5,000 B |
-| A title and `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint` on every tool, never read-only and destructive at once | hosts decide what to auto-approve from them; the Anthropic Directory requires them |
-| Names at most 64 characters, each listed once | the Anthropic Directory's limit |
-| At most 30 listed tools besides the catalog's; the rest catalog-only, behind `<prefix>_tools_list`, `<prefix>_tools_search` and the `<prefix>_tool_execute_<read\|write\|delete>` lane their hints call for | every listed tool costs context on every turn |
-
-The limits are scenario-mcp's (`lib/tools/registry/description-budget.test.ts`
-and the default `tools/list`, #197 and #469 there): change them there first.
+Or `components mcp-check tests/mcp/tools.json`. It prints each problem with
+the rule it breaks ([policy/mcp.md](policy/mcp.md), MCP-1 to MCP-6) and the
+sizes worth watching, and fails on any problem.
 
 ## Versions
 
