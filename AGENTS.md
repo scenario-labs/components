@@ -57,6 +57,10 @@ scenario-com-landing-page's `BrandFrame` and its helpers, copied.
   `mcp-check/action.yml` runs them in a plug-in's CI.
 - `policy/`: what every plug-in keeps, one file per topic, each rule with an
   ID, its reason and its check. A rule and its check change together.
+- `skills/`: the skills that apply the policy, which plug-in repositories
+  install: `plugin-create`, `plugin-maintain` (the fit-gap report) and
+  `plugin-rollout` (one change to every plug-in as one batch of pull
+  requests). `.claude/skills/` links to them.
 - `tools/lint.ts`: repository checks (below).
 - `test/`: `node:test` suites against `test/fixtures/sample-plugin/`, a small
   plug-in whose docs cover what the real ones use; `browser.test.ts` drives
@@ -81,7 +85,7 @@ numbers, Poppler's `pdftotext`; the tests build without it.
 
 | Workflow | When | What |
 | --- | --- | --- |
-| `ci.yml` | pull requests, `main` | `lint` (with `tsc`), `test` (Linux, macOS, Windows), `browser` (the page in Chromium, the PDF), `action` (`action.yml` before and after a release, stand-in `gh`), `mcp-check` (its action on the fixtures), `agents` (shared skills valid and linked); `ci-ok` requires them all |
+| `ci.yml` | pull requests, `main` | `lint` (with `tsc`), `test` (Linux, macOS, Windows), `browser` (the page in Chromium, the PDF), `action` (`action.yml` before and after a release, stand-in `gh`), `mcp-check` (its action on the fixtures), `agents` (shared and own skills valid and linked); `ci-ok` requires them all |
 | `pr-name.yml`, `commitlint.yml` | pull requests | `pr-title` and `commits` against `commitlint.config.ts` |
 | `links.yml` | pull requests changing Markdown, weekly | links in the docs |
 | `scorecard.yml` | weekly, `main` | OpenSSF Scorecard |
