@@ -1,6 +1,6 @@
 # components
 
-The site tooling the Scenario plug-ins share. Each plug-in keeps its docs and a
+The tooling the Scenario plug-ins share. Each plug-in keeps its docs and a
 `handbook.config.json`; this repository turns them into its handbook and
 publishes its site.
 
@@ -17,6 +17,9 @@ publishes its site.
   release, so the site never describes what people cannot download yet, and
   serves the release package under `download/` once its checksum and build
   provenance verify.
+- **mcp-check**: checks a plug-in's local MCP server against the rules
+  scenario-mcp applies to its own tools, whatever language the plug-in is
+  written in (below).
 
 The content stays in each plug-in's repository: change the docs there, not
 here.
@@ -203,6 +206,27 @@ version of the landing page's files, copy them again and keep the changes
 their headers list.
 tsx, satori, resvg, sharp and React are the runtime dependencies; the action
 installs them from the lockfile.
+
+## mcp-check
+
+A plug-in with a local MCP server commits a snapshot of it and checks it in
+CI. The snapshot is the server's own wire format, so the plug-in's language
+does not matter: `{"instructions"?: string, "tools": [...]}`, the initialize
+result's instructions and every tool as `tools/list` sends it. A tool served
+only through the catalog stays in it with scenario-mcp's marker,
+`_meta: {"scenario.com/listing": "catalog"}`. The plug-in's own tests write the
+snapshot from the running server and fail when the committed one differs, so
+it cannot go stale.
+
+```yaml
+- uses: scenario-labs/components/mcp-check@<commit SHA> # vX.Y.Z
+  with:
+    snapshot: tests/mcp/tools.json
+```
+
+Or `components mcp-check tests/mcp/tools.json`. It prints each problem with
+the rule it breaks ([policy/mcp.md](policy/mcp.md), MCP-1 to MCP-6) and the
+sizes worth watching, and fails on any problem.
 
 ## Versions
 
