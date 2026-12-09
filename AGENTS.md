@@ -60,7 +60,9 @@ scenario-com-landing-page's `BrandFrame` and its helpers, copied.
 - `skills/`: the skills that apply the policy, which plug-in repositories
   install: `plugin-create`, `plugin-maintain` (the fit-gap report) and
   `plugin-rollout` (one change to every plug-in as one batch of pull
-  requests). `.claude/skills/` links to them.
+  requests), and `plugin-slack-triage` (the plug-in issues reported on
+  Slack, matched to GitHub, with a next step). `.claude/skills/` links to
+  them.
 - `tools/lint.ts`: repository checks (below).
 - `test/`: `node:test` suites against `test/fixtures/sample-plugin/`, a small
   plug-in whose docs cover what the real ones use; `browser.test.ts` drives
