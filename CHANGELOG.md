@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/scenario-labs/components/compare/v0.1.0...v0.2.0) (2026-12-17)
+
+
+### Features
+
+* **mcp:** check a plug-in's local MCP server against scenario-mcp's rules ([#11](https://github.com/scenario-labs/components/issues/11)) ([d0406ac](https://github.com/scenario-labs/components/commit/d0406ac34373802e43f8cb560bb09ca5606a841c))
+
 ## 0.1.0 (2026-11-17)
 
 
