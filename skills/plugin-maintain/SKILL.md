@@ -11,7 +11,7 @@ Report where one plug-in stands against the plug-in policy. The report changes n
 
 1. **Which policy.** Find the components release the plug-in pins (`grep -rn 'scenario-labs/components' .github/`). Read `policy/` at that tag, and at components' newest release if it is newer: a rule only in the newer one is "to adopt", not "breaks".
 2. **Run what is checked.** For each rule whose "Checked by" names a command, run it in the plug-in's checkout at the pinned release, through `npx github:scenario-labs/components#<tag>`:
-   - MCP-1 to MCP-6: `components mcp-check <snapshot>` on the committed snapshot; no snapshot breaks MCP-7.
+   - MCP-1 to MCP-6, when the plug-in runs a local MCP server: `components mcp-check <snapshot>` on the committed snapshot; no snapshot breaks MCP-7. Without a local server, the MCP rules are not applicable.
    - SITE-5: `components handbook --no-pdf --out <scratch dir>`.
    Each problem printed names its rule. Rules checked by the action: read the plug-in's last Pages run (`gh run list --workflow pages.yml --limit 1`).
 3. **Review the rest.** For each rule checked by review, find the evidence in the repository: a file and line, a workflow, a test. "Keeps" needs evidence; without it, say "unknown" and what would settle it. Never run a paid generation or sign in to a real account to check a rule.
