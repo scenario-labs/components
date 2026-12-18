@@ -1,0 +1,68 @@
+[
+  {
+    "repository": "scenario-labs/after-effects-plugin",
+    "name": "Scenario for After Effects",
+    "kind": "plug-in",
+    "description": "Scenario's images, video, audio and 3D models in After Effects, through a docked panel and a local server for agents."
+  },
+  {
+    "repository": "scenario-labs/blender-plugin",
+    "name": "Scenario for Blender",
+    "kind": "plug-in",
+    "description": "Scenario's images, video, 3D and PBR materials in the Blender viewport, with a local MCP server for agents."
+  },
+  {
+    "repository": "scenario-labs/godot-plugin",
+    "name": "Scenario for Godot",
+    "kind": "plug-in",
+    "description": "Images, 3D models, PBR materials, skyboxes and sound effects from a dock in the Godot editor, priced before you spend."
+  },
+  {
+    "repository": "scenario-labs/maya-plugin",
+    "name": "Scenario for Maya",
+    "kind": "plug-in",
+    "description": "Every Scenario model inside Autodesk Maya, for artists and agents."
+  },
+  {
+    "repository": "scenario-labs/photoshop-plugin",
+    "name": "Scenario for Photoshop",
+    "kind": "plug-in",
+    "description": "Scenario's image models in a Photoshop panel, from selection edits to upscales, priced before you spend, with a helper for agents."
+  },
+  {
+    "repository": "scenario-labs/unity-plugin",
+    "name": "Scenario for Unity",
+    "kind": "plug-in",
+    "description": "Images, textures and 3D assets from Scenario's models inside the Unity Editor."
+  },
+  {
+    "repository": "scenario-labs/unreal-plugin",
+    "name": "Scenario for Unreal Engine",
+    "kind": "plug-in",
+    "description": "Every Scenario model in the Unreal Editor, priced first, with a local Scenario MCP server for agents."
+  },
+  {
+    "repository": "scenario-labs/scenario-com-landing-page",
+    "name": "www.scenario.com",
+    "kind": "site",
+    "description": "Scenario's website, where the link-preview cards' BrandFrame comes from."
+  },
+  {
+    "repository": "scenario-labs/scenario-mcp",
+    "name": "Scenario MCP",
+    "kind": "site",
+    "description": "The hosted MCP server at mcp.scenario.com and its pages."
+  },
+  {
+    "repository": "scenario-labs/fawkes",
+    "name": "Scenario web app",
+    "kind": "site",
+    "description": "The Scenario web app."
+  },
+  {
+    "repository": "scenario-labs/content",
+    "name": "Scenario Academy",
+    "kind": "site",
+    "description": "Scenario's content production, including the Academy site."
+  }
+]

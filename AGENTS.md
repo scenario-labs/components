@@ -58,6 +58,10 @@ scenario-com-landing-page's `BrandFrame` and its helpers, copied.
 - `policy/`: what every plug-in keeps, one file per topic, each rule with an
   ID, its reason and its check. A rule and its check change together.
 - `tools/lint.ts`: repository checks (below).
+- `tools/repositories.json`: the repositories components serves, each with
+  its name, kind (`plug-in` or `site`) and description;
+  `tools/repositories.ts` reads and checks it, for scripts that go through
+  each of them. A new plug-in or site is added there.
 - `test/`: `node:test` suites against `test/fixtures/sample-plugin/`, a small
   plug-in whose docs cover what the real ones use; `browser.test.ts` drives
   the built page and prints the PDF in Playwright's Chromium; `test/action/gh`
