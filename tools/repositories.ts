@@ -23,7 +23,7 @@ function checkRepositories(raw: unknown, file = FILE): Repository[] {
   for (const r of raw) {
     const at = `${file}: ${JSON.stringify(r)}`;
     if (!r || typeof r !== "object") throw new Error(`${at}: not an object`);
-    if (!/^[\w.-]+\/[\w.-]+$/.test(r.repository)) throw new Error(`${at}: "repository" must be owner/name`);
+    if (typeof r.repository !== "string" || !/^[\w.-]+\/[\w.-]+$/.test(r.repository)) throw new Error(`${at}: "repository" must be owner/name`);
     if (seen.has(r.repository)) throw new Error(`${at}: listed twice`);
     seen.add(r.repository);
     if (typeof r.name !== "string" || !r.name) throw new Error(`${at}: "name" is required`);

@@ -16,6 +16,7 @@ test("a broken entry says what is wrong", () => {
   const ok = { repository: "scenario-labs/x", name: "X", kind: "site", description: "X." };
   assert.throws(() => checkRepositories([]), /at least one/);
   assert.throws(() => checkRepositories([{ ...ok, repository: "x" }]), /owner\/name/);
+  assert.throws(() => checkRepositories([{ ...ok, repository: ["scenario-labs/x"] }]), /owner\/name/);
   assert.throws(() => checkRepositories([ok, ok]), /listed twice/);
   assert.throws(() => checkRepositories([{ ...ok, kind: "app" }]), /"kind"/);
   assert.throws(() => checkRepositories([{ ...ok, description: "" }]), /"description"/);
