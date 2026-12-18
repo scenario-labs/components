@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.3.0](https://github.com/scenario-labs/components/compare/v0.2.0...v0.3.0) (2026-12-18)
+
+
+### Features
+
+* **agents:** add the plug-in policy's other topics and the skills that apply it ([#24](https://github.com/scenario-labs/components/issues/24)) ([bff3788](https://github.com/scenario-labs/components/commit/bff3788d4f02a7f96d98310079336b7d38bba8ec))
+
+
+### Miscellaneous Chores
+
+* **tools:** list the repositories components serves ([#23](https://github.com/scenario-labs/components/issues/23)) ([e70a264](https://github.com/scenario-labs/components/commit/e70a264b9b7e610a96f46b922ed96417deaf4d0d))
+
 ## [0.2.0](https://github.com/scenario-labs/components/compare/v0.1.0...v0.2.0) (2026-12-17)
 
 
