@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/scenario-labs/components/compare/v0.3.0...v0.3.1) (2026-12-22)
+
+
+### Miscellaneous Chores
+
+* **tools:** record which plug-ins run a local MCP server ([#33](https://github.com/scenario-labs/components/issues/33)) ([299e0a4](https://github.com/scenario-labs/components/commit/299e0a47557ee921debad0d60e3b5fd95c321108))
+
 ## [0.3.0](https://github.com/scenario-labs/components/compare/v0.2.0...v0.3.0) (2026-12-18)
 
 

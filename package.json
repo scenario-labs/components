@@ -1,6 +1,6 @@
 {
   "name": "@scenario-labs/components",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Shared tooling for the Scenario plug-ins: components-lib (the sites' look), the handbook builder, link-preview cards, the action that publishes a plug-in's site, and the checks of a plug-in's local MCP server.",
   "license": "MIT",
   "private": true,
