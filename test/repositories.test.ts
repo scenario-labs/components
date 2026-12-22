@@ -10,6 +10,7 @@ test("the list loads, and filters by kind", () => {
   assert.ok(plugins.length > 0 && plugins.length < all.length);
   assert.ok(plugins.every((r) => r.kind === "plug-in"));
   assert.ok(plugins.some((r) => r.repository === "scenario-labs/maya-plugin"));
+  assert.ok(plugins.some((r) => r.repository === "scenario-labs/after-effects-plugin" && r.mcp === "local"));
 });
 
 test("a broken entry says what is wrong", () => {
@@ -20,4 +21,7 @@ test("a broken entry says what is wrong", () => {
   assert.throws(() => checkRepositories([ok, ok]), /listed twice/);
   assert.throws(() => checkRepositories([{ ...ok, kind: "app" }]), /"kind"/);
   assert.throws(() => checkRepositories([{ ...ok, description: "" }]), /"description"/);
+  assert.throws(() => checkRepositories([{ ...ok, kind: "plug-in" }]), /"mcp" must be/);
+  assert.throws(() => checkRepositories([{ ...ok, kind: "plug-in", mcp: "yes" }]), /"mcp" must be/);
+  assert.throws(() => checkRepositories([{ ...ok, mcp: "local" }]), /plug-ins only/);
 });

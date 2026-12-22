@@ -10,7 +10,7 @@ metadata:
 Work by topic, not by plug-in: one issue in scenario-labs/components, one pull request in each plug-in that needs it, opened together. A pull request cannot span repositories, so the batch is what keeps them one change.
 
 1. **The issue and the components side.** Start from the components issue that states the change. If the change needs components itself (a rule in `policy/`, a check, an action input), that pull request merges and is released first; the plug-ins then pin that release.
-2. **The repositories.** Read `tools/repositories.json` in components and take the entries of kind `plug-in`, minus any the person excludes. Read each one's `AGENTS.md` (or `CLAUDE.md`) before changing it: its commit scopes, checks and pull request template are its own.
+2. **The repositories.** Read `tools/repositories.json` in components and take the entries of kind `plug-in`, minus any the person excludes; a change to the local MCP servers takes those with `"mcp": "local"`. Never work from a list kept elsewhere (an issue, a note, memory). Read each one's `AGENTS.md` (or `CLAUDE.md`) before changing it: its commit scopes, checks and pull request template are its own.
 3. **One pull request per repository**, all alike:
    - branch `<type>/<topic>` and title `<type>(<scope>): <summary>`, the same summary everywhere, the scope from that repository's commitlint config;
    - the body follows that repository's template, cites the rule IDs it brings the plug-in to, and says `Refs scenario-labs/components#<n>`;

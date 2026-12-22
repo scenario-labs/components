@@ -3,42 +3,49 @@
     "repository": "scenario-labs/after-effects-plugin",
     "name": "Scenario for After Effects",
     "kind": "plug-in",
+    "mcp": "local",
     "description": "Scenario's images, video, audio and 3D models in After Effects, through a docked panel and a local server for agents."
   },
   {
     "repository": "scenario-labs/blender-plugin",
     "name": "Scenario for Blender",
     "kind": "plug-in",
+    "mcp": "local",
     "description": "Scenario's images, video, 3D and PBR materials in the Blender viewport, with a local MCP server for agents."
   },
   {
     "repository": "scenario-labs/godot-plugin",
     "name": "Scenario for Godot",
     "kind": "plug-in",
+    "mcp": "none",
     "description": "Images, 3D models, PBR materials, skyboxes and sound effects from a dock in the Godot editor, priced before you spend."
   },
   {
     "repository": "scenario-labs/maya-plugin",
     "name": "Scenario for Maya",
     "kind": "plug-in",
+    "mcp": "none",
     "description": "Every Scenario model inside Autodesk Maya, for artists and agents."
   },
   {
     "repository": "scenario-labs/photoshop-plugin",
     "name": "Scenario for Photoshop",
     "kind": "plug-in",
+    "mcp": "local",
     "description": "Scenario's image models in a Photoshop panel, from selection edits to upscales, priced before you spend, with a helper for agents."
   },
   {
     "repository": "scenario-labs/unity-plugin",
     "name": "Scenario for Unity",
     "kind": "plug-in",
+    "mcp": "local",
     "description": "Images, textures and 3D assets from Scenario's models inside the Unity Editor."
   },
   {
     "repository": "scenario-labs/unreal-plugin",
     "name": "Scenario for Unreal Engine",
     "kind": "plug-in",
+    "mcp": "local",
     "description": "Every Scenario model in the Unreal Editor, priced first, with a local Scenario MCP server for agents."
   },
   {

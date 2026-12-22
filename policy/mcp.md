@@ -1,6 +1,7 @@
 # MCP: a plug-in's local server
 
-A plug-in that runs a local MCP server for agents keeps the rules scenario-mcp
+A plug-in that runs a local MCP server for agents (`"mcp": "local"` in
+`tools/repositories.json`) keeps the rules scenario-mcp
 applies to its own tools, so an agent finds the same shapes and limits on
 every Scenario server. The limits are scenario-mcp's
 (`lib/tools/registry/description-budget.test.ts` and the default `tools/list`,

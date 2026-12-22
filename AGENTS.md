@@ -65,7 +65,8 @@ scenario-com-landing-page's `BrandFrame` and its helpers, copied.
   them.
 - `tools/lint.ts`: repository checks (below).
 - `tools/repositories.json`: the repositories components serves, each with
-  its name, kind (`plug-in` or `site`) and description;
+  its name, kind (`plug-in` or `site`), for a plug-in `mcp` (`local` when
+  it runs a local MCP server, else `none`), and description;
   `tools/repositories.ts` reads and checks it, for scripts that go through
   each of them. A new plug-in or site is added there.
 - `test/`: `node:test` suites against `test/fixtures/sample-plugin/`, a small
