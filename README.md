@@ -216,7 +216,17 @@ result's instructions and every tool as `tools/list` sends it. A tool served
 only through the catalog stays in it with scenario-mcp's marker,
 `_meta: {"scenario.com/listing": "catalog"}`. The plug-in's own tests write the
 snapshot from the running server and fail when the committed one differs, so
-it cannot go stale.
+it cannot go stale. Each language has a plug-in to copy:
+
+| Language | Test | Snapshot |
+| --- | --- | --- |
+| Python | blender-plugin, [`tests/unit/test_mcp_snapshot.py`](https://github.com/scenario-labs/blender-plugin/blob/main/tests/unit/test_mcp_snapshot.py) | `tests/mcp/tools.json` |
+| Node | photoshop-plugin, [`test/integration/mcp-snapshot.test.js`](https://github.com/scenario-labs/photoshop-plugin/blob/main/test/integration/mcp-snapshot.test.js) | `test/mcp/tools.json` |
+| C# | unity-plugin, `AgentTests.ToolsSnapshot_MatchesTheServer` ([`AgentTests.cs`](https://github.com/scenario-labs/unity-plugin/blob/main/Packages/com.scenario.unity/Tests/Editor/AgentTests.cs)) | `tests/mcp/tools.json` |
+| C++ | unreal-plugin, `Scenario.Agent.Tools.Snapshot` ([`ScenarioAgentTests.cpp`](https://github.com/scenario-labs/unreal-plugin/blob/main/Plugins/Scenario/Source/ScenarioAgent/Private/Tests/ScenarioAgentTests.cpp)) | `Plugins/Scenario/Tests/mcp-tools.json` |
+
+When CI cannot run the editor (Unreal, or Unity without a license), the test
+runs locally and CI checks the committed snapshot.
 
 ```yaml
 - uses: scenario-labs/components/mcp-check@<commit SHA> # vX.Y.Z
