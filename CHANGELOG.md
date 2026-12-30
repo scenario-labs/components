@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.3.1](https://github.com/scenario-labs/components/compare/v0.3.0...v0.3.1) (2026-12-30)
+
+
+### Miscellaneous Chores
+
+* **agents:** mark the plug-in skills internal ([#41](https://github.com/scenario-labs/components/issues/41)) ([d1cddca](https://github.com/scenario-labs/components/commit/d1cddca9b44db134035ac28ce3bbc477ff1416d0))
+* **deps:** Bump the node group across 1 directory with 9 updates ([#39](https://github.com/scenario-labs/components/issues/39)) ([6cbda8b](https://github.com/scenario-labs/components/commit/6cbda8b6a4bb60cbf5f5037f1c2c7490bc54d951))
+* **tools:** record which plug-ins run a local MCP server ([#33](https://github.com/scenario-labs/components/issues/33)) ([299e0a4](https://github.com/scenario-labs/components/commit/299e0a47557ee921debad0d60e3b5fd95c321108))
+
+
+### Continuous Integration
+
+* **deps:** Bump the actions group across 1 directory with 6 updates ([#31](https://github.com/scenario-labs/components/issues/31)) ([8bc5d29](https://github.com/scenario-labs/components/commit/8bc5d299e04d9b196937e7f090e7e3c7c4032283))
+
 ## [0.3.0](https://github.com/scenario-labs/components/compare/v0.2.0...v0.3.0) (2026-12-18)
 
 
