@@ -61,8 +61,9 @@ scenario-com-landing-page's `BrandFrame` and its helpers, copied.
   install: `plugin-create`, `plugin-maintain` (the fit-gap report) and
   `plugin-rollout` (one change to every plug-in as one batch of pull
   requests), and `plugin-slack-triage` (the plug-in issues reported on
-  Slack, matched to GitHub, with a next step). `.claude/skills/` links to
-  them.
+  Slack, matched to GitHub, with a next step). They are internal
+  (`metadata.internal`): `npx skills add scenario-labs/components` offers one
+  only when it is named with `--skill`. `.claude/skills/` links to them.
 - `tools/lint.ts`: repository checks (below).
 - `tools/repositories.json`: the repositories components serves, each with
   its name, kind (`plug-in` or `site`), for a plug-in `mcp` (`local` when

@@ -3,6 +3,7 @@ name: plugin-maintain
 description: Check a Scenario plug-in repository against the plug-in policy in scenario-labs/components and report each rule it keeps or breaks, with evidence and the fix, when asked to audit, check, fit-gap or maintain a Scenario plug-in, or whether it follows the MCP standard or reuses components.
 metadata:
   claude-skill: plugin-maintain
+  internal: true
 ---
 
 # Maintain a Scenario plug-in
