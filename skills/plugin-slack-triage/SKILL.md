@@ -3,6 +3,7 @@ name: plugin-slack-triage
 description: Make a pass over Scenario's Slack channels where plug-in issues are reported, and return each reported issue with its status, its Slack and GitHub links and a proposed next step, when a developer asks what was reported about the plug-ins, for a Slack triage, or to check plug-in feedback or support messages.
 metadata:
   claude-skill: plugin-slack-triage
+  internal: true
 ---
 
 # Triage plug-in issues reported on Slack

@@ -3,6 +3,7 @@ name: plugin-create
 description: Start a new Scenario plug-in repository (a DCC or editor integration) that keeps every rule of the plug-in policy in scenario-labs/components from its first release, when asked to create, scaffold or set up a new Scenario plug-in.
 metadata:
   claude-skill: plugin-create
+  internal: true
 ---
 
 # Create a Scenario plug-in

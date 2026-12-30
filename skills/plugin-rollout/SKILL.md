@@ -3,6 +3,7 @@ name: plugin-rollout
 description: Take one change of the plug-in policy or of components to every Scenario plug-in at once, as one batch of pull requests (one per repository, same branch and title, tracked on one issue), when asked to roll out, apply everywhere or batch a change across the Scenario plug-ins.
 metadata:
   claude-skill: plugin-rollout
+  internal: true
 ---
 
 # Roll a change out to every plug-in
